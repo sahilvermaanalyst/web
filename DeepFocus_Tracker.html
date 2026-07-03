@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Focus — Mission October</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;min-height:100vh;background:#061120;overflow-x:hidden;position:relative;}
+
+/* OCEAN BG */
+.ocean-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 20%,#0a2a4a 0%,#061120 40%),radial-gradient(ellipse at 80% 80%,#0d3347 0%,transparent 50%),radial-gradient(ellipse at 50% 0%,#0e4058 0%,transparent 60%);background-color:#061120;}
+.caustic{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 200px 100px at 20% 30%,rgba(0,212,170,0.04) 0%,transparent 70%),radial-gradient(ellipse 300px 150px at 70% 20%,rgba(0,180,220,0.03) 0%,transparent 70%),radial-gradient(ellipse 150px 300px at 85% 70%,rgba(0,212,170,0.03) 0%,transparent 70%);animation:causticShift 8s ease-in-out infinite alternate;}
+@keyframes causticShift{from{transform:translate(0,0) scale(1);}to{transform:translate(20px,10px) scale(1.05);}}
+.bubble-layer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,212,170,0.35),rgba(0,150,200,0.08));border:1px solid rgba(0,212,170,0.2);animation:floatUp linear infinite;}
+.bubble:nth-child(1){width:8px;height:8px;left:8%;animation-duration:9s;animation-delay:0s;}
+.bubble:nth-child(2){width:14px;height:14px;left:15%;animation-duration:13s;animation-delay:2s;}
+.bubble:nth-child(3){width:5px;height:5px;left:23%;animation-duration:7s;animation-delay:4s;}
+.bubble:nth-child(4){width:18px;height:18px;left:32%;animation-duration:11s;animation-delay:1s;}
+.bubble:nth-child(5){width:7px;height:7px;left:41%;animation-duration:8s;animation-delay:5s;}
+.bubble:nth-child(6){width:12px;height:12px;left:52%;animation-duration:14s;animation-delay:3s;}
+.bubble:nth-child(7){width:6px;height:6px;left:61%;animation-duration:10s;animation-delay:6s;}
+.bubble:nth-child(8){width:20px;height:20px;left:70%;animation-duration:12s;animation-delay:0.5s;}
+.bubble:nth-child(9){width:9px;height:9px;left:79%;animation-duration:9s;animation-delay:7s;}
+.bubble:nth-child(10){width:15px;height:15px;left:88%;animation-duration:15s;animation-delay:2.5s;}
+.bubble:nth-child(11){width:4px;height:4px;left:95%;animation-duration:6s;animation-delay:4.5s;}
+.bubble:nth-child(12){width:11px;height:11px;left:5%;animation-duration:11s;animation-delay:8s;}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0;}10%{opacity:1;}50%{transform:translateY(-50vh) translateX(20px) scale(1.05);}90%{opacity:0.6;}100%{transform:translateY(-110vh) translateX(-10px) scale(0.9);opacity:0;}}
+.rays{position:fixed;top:-100px;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;width:600px;height:500px;background:conic-gradient(from 80deg at 50% 0%,transparent 0deg,rgba(0,212,170,0.04) 5deg,transparent 10deg,transparent 20deg,rgba(0,200,255,0.03) 25deg,transparent 30deg,transparent 50deg,rgba(0,212,170,0.03) 55deg,transparent 60deg,transparent 80deg,rgba(100,200,255,0.04) 85deg,transparent 90deg);animation:rayShift 10s ease-in-out infinite alternate;}
+@keyframes rayShift{from{opacity:0.7;transform:translateX(-50%) rotate(-3deg);}to{opacity:1;transform:translateX(-50%) rotate(3deg);}}
+
+/* LOGIN OVERLAY */
+#login-overlay{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#020d18 0%,#061120 50%,#030e1a 100%);transition:opacity 0.7s,visibility 0.7s;}
+#login-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.login-rays{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:400px;pointer-events:none;background:conic-gradient(from 80deg at 50% 0%,transparent 0deg,rgba(0,212,170,0.05) 5deg,transparent 10deg,transparent 25deg,rgba(0,180,220,0.04) 30deg,transparent 35deg,transparent 55deg,rgba(0,212,170,0.04) 60deg,transparent 65deg);animation:rayShift 8s ease-in-out infinite alternate;}
+.login-lbubble{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,212,170,0.4),rgba(0,150,200,0.06));border:1px solid rgba(0,212,170,0.2);animation:floatUp linear infinite;}
+.login-lbubble:nth-child(1){width:10px;height:10px;left:7%;animation-duration:9s;}
+.login-lbubble:nth-child(2){width:16px;height:16px;left:22%;animation-duration:12s;animation-delay:1.5s;}
+.login-lbubble:nth-child(3){width:6px;height:6px;left:50%;animation-duration:7s;animation-delay:3s;}
+.login-lbubble:nth-child(4){width:13px;height:13px;left:72%;animation-duration:10s;animation-delay:0.8s;}
+.login-lbubble:nth-child(5){width:8px;height:8px;left:88%;animation-duration:8s;animation-delay:4s;}
+
+.login-box{position:relative;z-index:2;width:100%;max-width:400px;background:rgba(8,22,44,0.8);border:1px solid rgba(0,212,170,0.25);border-radius:24px;padding:40px 32px 32px;backdrop-filter:blur(20px);box-shadow:0 0 60px rgba(0,212,170,0.08),0 20px 60px rgba(0,0,0,0.6),inset 0 1px 0 rgba(0,212,170,0.15);animation:loginAppear 0.8s cubic-bezier(0.34,1.2,0.64,1);}
+@keyframes loginAppear{from{opacity:0;transform:translateY(30px) scale(0.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+.login-icon{text-align:center;font-size:52px;margin-bottom:6px;filter:drop-shadow(0 0 18px rgba(0,212,170,0.5));animation:bob 3s ease-in-out infinite;display:block;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.login-title{font-family:'Outfit',sans-serif;font-size:24px;font-weight:900;color:#F0F8FF;text-align:center;margin-bottom:4px;}
+.login-title span{color:#00D4AA;}
+.login-sub{font-size:12px;color:rgba(176,220,240,0.45);text-align:center;margin-bottom:28px;line-height:1.6;}
+
+.lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,212,170,0.7);margin-bottom:7px;display:block;}
+.linput{width:100%;background:rgba(0,212,170,0.06);border:1.5px solid rgba(0,212,170,0.2);border-radius:12px;padding:13px 16px;color:#F0F8FF;font-size:15px;font-family:'Outfit',sans-serif;font-weight:500;outline:none;transition:border-color 0.2s,background 0.2s;margin-bottom:18px;}
+.linput::placeholder{color:rgba(176,220,240,0.3);}
+.linput:focus{border-color:#00D4AA;background:rgba(0,212,170,0.1);}
+
+.dive-btn{width:100%;padding:14px;background:linear-gradient(135deg,#00D4AA,#0099BB);color:#061120;border:none;border-radius:12px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;position:relative;overflow:hidden;}
+.dive-btn:hover{box-shadow:0 0 30px rgba(0,212,170,0.5);transform:translateY(-1px);}
+.dive-btn:active{transform:scale(0.97);}
+.login-note{text-align:center;font-size:11px;color:rgba(176,220,240,0.3);margin-top:14px;line-height:1.6;}
+.returning-note{text-align:center;margin-top:12px;font-size:12.5px;color:rgba(176,220,240,0.5);}
+.returning-note strong{color:#00D4AA;}
+
+/* TOP BAR */
+.top-bar{position:sticky;top:0;z-index:50;background:rgba(6,17,32,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,212,170,0.12);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;}
+.top-left{display:flex;align-items:center;gap:10px;}
+.top-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00D4AA,#0099BB);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:#061120;flex-shrink:0;}
+.top-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:#F0F8FF;}
+.top-status{font-size:11px;color:rgba(0,212,170,0.7);display:flex;align-items:center;gap:5px;margin-top:1px;}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:#00D4AA;box-shadow:0 0 7px rgba(0,212,170,0.9);animation:pdot 2s ease-in-out infinite;}
+.pulse-dot.off{background:#FF6B6B;box-shadow:0 0 7px rgba(255,107,107,0.6);animation:none;}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.7);}}
+.logout-btn{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:#FF6B6B;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+.logout-btn:hover{background:rgba(255,107,107,0.22);}
+
+/* LAYOUT */
+.page{position:relative;z-index:10;padding:24px 16px 80px;max-width:740px;margin:0 auto;}
+.header{text-align:center;margin-bottom:28px;}
+.header-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#00D4AA;margin-bottom:10px;text-shadow:0 0 20px rgba(0,212,170,0.6);}
+.header-title{font-family:'Outfit',sans-serif;font-size:clamp(26px,6vw,42px);font-weight:900;color:#F0F8FF;line-height:1.1;margin-bottom:8px;text-shadow:0 0 40px rgba(0,212,170,0.2);}
+.header-title span{color:#00D4AA;}
+.header-sub{font-size:13px;color:rgba(176,220,240,0.6);line-height:1.6;}
+
+/* GLASS CARD */
+.glass{background:rgba(10,30,60,0.55);border:1px solid rgba(0,212,170,0.2);border-radius:20px;backdrop-filter:blur(16px);padding:24px;margin-bottom:16px;box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(0,212,170,0.1);}
+.glass:hover{border-color:rgba(0,212,170,0.32);transition:border-color 0.3s;}
+.sec-label{font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,212,170,0.7);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(0,212,170,0.15);}
+
+/* LIVE BADGE */
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,170,0.12);border:1px solid rgba(0,212,170,0.3);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:#00D4AA;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:14px;}
+
+/* TIMER RING */
+.timer-wrap{text-align:center;margin-bottom:20px;}
+.timer-ring-container{position:relative;width:180px;height:180px;margin:0 auto 16px;cursor:pointer;}
+.timer-svg{width:180px;height:180px;transform:rotate(-90deg);}
+.timer-track{fill:none;stroke:rgba(0,212,170,0.12);stroke-width:8;}
+.timer-prog{fill:none;stroke:url(#timerGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1s linear;}
+.timer-glow{fill:none;stroke:rgba(0,212,170,0.2);stroke-width:16;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset 1s linear;filter:blur(4px);}
+.timer-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.timer-display{font-family:'Outfit',sans-serif;font-size:36px;font-weight:800;color:#F0F8FF;letter-spacing:-1px;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(0,212,170,0.4);}
+.timer-state{font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,212,170,0.7);margin-top:2px;}
+
+/* STOP TIME PICKER */
+.session-target{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+.time-label{font-size:12px;color:rgba(176,220,240,0.7);white-space:nowrap;}
+.time-select{background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.25);border-radius:8px;padding:8px 12px;color:#F0F8FF;font-size:13px;font-family:'Inter',sans-serif;outline:none;cursor:pointer;flex:1;min-width:120px;}
+.time-select:focus{border-color:#00D4AA;}
+option{background:#0a1e3c;}
+
+/* BUTTONS */
+.timer-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:13px;border:none;border-radius:10px;padding:10px 22px;cursor:pointer;letter-spacing:0.4px;transition:all 0.2s;position:relative;overflow:hidden;}
+.btn:active{transform:scale(0.96);}
+.btn-stop-session{background:linear-gradient(135deg,#FF6B6B,#cc3333);color:#fff;}
+.btn-stop-session:hover{box-shadow:0 0 20px rgba(255,107,107,0.5);}
+.btn-ghost{background:rgba(0,212,170,0.08);color:rgba(176,220,240,0.8);border:1px solid rgba(0,212,170,0.2);}
+.btn-ghost:hover{background:rgba(0,212,170,0.15);}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#FFA500);color:#061120;}
+.btn-gold:hover{box-shadow:0 0 20px rgba(255,215,0,0.4);}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.stat-item{text-align:center;padding:12px 8px;}
+.stat-val{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;color:#00D4AA;text-shadow:0 0 15px rgba(0,212,170,0.4);font-variant-numeric:tabular-nums;}
+.stat-val.coral{color:#FF6B6B;text-shadow:0 0 15px rgba(255,107,107,0.3);}
+.stat-unit{font-size:10px;color:rgba(176,220,240,0.5);margin-top:2px;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* PHASE CARDS */
+.phase-card{background:rgba(0,212,170,0.05);border:1px solid rgba(0,212,170,0.15);border-radius:14px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden;transition:border-color 0.3s,background 0.3s;}
+.phase-card.active-phase{border-color:rgba(0,212,170,0.5);background:rgba(0,212,170,0.1);}
+.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.phase-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;flex-shrink:0;}
+.phase-info{flex:1;}
+.phase-name{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:#F0F8FF;margin-bottom:1px;}
+.phase-dates{font-size:11px;color:rgba(176,220,240,0.5);}
+.phase-hrs{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#00D4AA;white-space:nowrap;}
+.bar-track{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+
+/* CALENDAR */
+.cal-scroll{overflow-x:auto;padding-bottom:4px;}
+.cal-month-label{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,212,170,0.6);margin:12px 0 6px;}
+.cal-month-label:first-child{margin-top:0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+.cal-day-head{font-size:9px;font-weight:600;text-align:center;color:rgba(176,220,240,0.35);letter-spacing:0.5px;text-transform:uppercase;padding:2px 0;}
+.cal-day{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:default;border:1px solid rgba(0,212,170,0.1);color:rgba(176,220,240,0.4);background:rgba(0,0,0,0.1);}
+.cal-day.done{background:rgba(0,212,170,0.25);border-color:rgba(0,212,170,0.5);color:#00D4AA;}
+.cal-day.missed{background:rgba(255,107,107,0.12);border-color:rgba(255,107,107,0.3);color:#FF6B6B;}
+.cal-day.today{box-shadow:0 0 0 2px #00D4AA;color:#F0F8FF;font-weight:800;}
+.cal-day.future{opacity:0.3;}
+.cal-day.empty{border:none;background:transparent;}
+
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:20px;pointer-events:none;opacity:0;transition:opacity 0.4s;}
+.popup-overlay.show{opacity:1;pointer-events:all;}
+.popup-overlay.show .popup-card{transform:translateY(0);opacity:1;}
+.popup-card{width:100%;max-width:480px;border-radius:24px 24px 16px 16px;padding:28px 24px 24px;transform:translateY(60px);opacity:0;transition:transform 0.5s cubic-bezier(0.34,1.4,0.64,1),opacity 0.4s;position:relative;overflow:hidden;}
+.popup-card.win{background:linear-gradient(160deg,rgba(0,30,20,0.97),rgba(0,50,40,0.97));border:1px solid rgba(0,212,170,0.5);box-shadow:0 -4px 40px rgba(0,212,170,0.3),0 20px 60px rgba(0,0,0,0.8);}
+.popup-card.miss{background:linear-gradient(160deg,rgba(30,5,5,0.97),rgba(50,10,10,0.97));border:1px solid rgba(255,60,60,0.4);box-shadow:0 -4px 40px rgba(255,60,60,0.2),0 20px 60px rgba(0,0,0,0.8);}
+.popup-shimmer{position:absolute;top:0;left:-100%;width:200%;height:2px;animation:shimmerSlide 2s ease-out forwards;}
+.popup-card.win .popup-shimmer{background:linear-gradient(90deg,transparent,#00D4AA,#00FFD0,transparent);}
+.popup-card.miss .popup-shimmer{background:linear-gradient(90deg,transparent,#FF4444,#FF8888,transparent);}
+@keyframes shimmerSlide{from{left:-100%}to{left:100%}}
+.popup-emoji{font-size:48px;text-align:center;margin-bottom:12px;display:block;}
+.popup-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;text-align:center;margin-bottom:8px;line-height:1.2;}
+.popup-card.win .popup-title{color:#00FFD0;}
+.popup-card.miss .popup-title{color:#FF6B6B;}
+.popup-quote{font-size:14px;line-height:1.7;text-align:center;color:rgba(220,240,255,0.85);margin-bottom:20px;font-style:italic;}
+.popup-close{width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;transition:all 0.2s;}
+.popup-card.win .popup-close{background:rgba(0,212,170,0.2);color:#00FFD0;border:1px solid rgba(0,212,170,0.4);}
+.popup-card.win .popup-close:hover{background:rgba(0,212,170,0.35);}
+.popup-card.miss .popup-close{background:rgba(255,80,80,0.15);color:#FF8888;border:1px solid rgba(255,80,80,0.3);}
+.popup-card.miss .popup-close:hover{background:rgba(255,80,80,0.25);}
+
+/* LOG */
+.log-list{max-height:180px;overflow-y:auto;padding-right:4px;}
+.log-list::-webkit-scrollbar{width:3px;}
+.log-list::-webkit-scrollbar-track{background:transparent;}
+.log-list::-webkit-scrollbar-thumb{background:rgba(0,212,170,0.3);border-radius:2px;}
+.log-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,212,170,0.08);font-size:12px;}
+.log-item:last-child{border-bottom:none;}
+.log-date{color:rgba(176,220,240,0.5);}
+.log-dur{font-family:'Outfit',sans-serif;font-weight:700;color:#00D4AA;}
+.log-dur.miss-dur{color:#FF6B6B;}
+.log-empty{text-align:center;padding:20px;font-size:12px;color:rgba(176,220,240,0.3);}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+.leg{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(176,220,240,0.5);}
+.leg-dot{width:10px;height:10px;border-radius:3px;}
+
+/* RIPPLE / PARTICLE */
+.ripple{position:fixed;border-radius:50%;pointer-events:none;z-index:200;border:2px solid rgba(0,212,170,0.6);animation:rippleOut 0.7s ease-out forwards;}
+@keyframes rippleOut{from{width:0;height:0;opacity:0.8;transform:translate(-50%,-50%);}to{width:200px;height:200px;opacity:0;transform:translate(-50%,-50%);}}
+.particle{position:fixed;border-radius:50%;pointer-events:none;z-index:200;animation:particleFly 0.9s ease-out forwards;}
+@keyframes particleFly{from{opacity:1;transform:translate(0,0) scale(1);}to{opacity:0;transform:var(--tx) scale(0);}}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.2);}
+::-webkit-scrollbar-thumb{background:rgba(0,212,170,0.3);border-radius:2px;}
+@media(max-width:480px){.stats-grid{grid-template-columns:repeat(3,1fr)}.session-target{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){.bubble,.caustic,.rays,.login-lbubble{animation:none}.bar-fill,.timer-prog,.timer-glow{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- OCEAN ATMOSPHERE -->
+<div class="ocean-bg"></div>
+<div class="caustic"></div>
+<div class="rays"></div>
+<div class="bubble-layer">
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+</div>
+
+<!-- SVG GRADIENT -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4AA"/>
+      <stop offset="100%" stop-color="#0099DD"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ═══════════════ LOGIN OVERLAY ═══════════════ -->
+<div id="login-overlay">
+  <div class="login-rays"></div>
+  <div class="login-lbubble"></div><div class="login-lbubble"></div>
+  <div class="login-lbubble"></div><div class="login-lbubble"></div><div class="login-lbubble"></div>
+
+  <div class="login-box">
+    <span class="login-icon">🌊</span>
+    <div class="login-title">Deep <span>Focus</span></div>
+    <p class="login-sub">Login to start your session — timer begins the moment you dive in.</p>
+
+    <label class="lbl" for="login-name">Your Name</label>
+    <input class="linput" id="login-name" type="text" placeholder="e.g. Rohan" autocomplete="off"
+      onkeydown="if(event.key==='Enter') doLogin()">
+
+    <label class="lbl" for="login-pin">PIN (4 digits)</label>
+    <input class="linput" id="login-pin" type="password" inputmode="numeric"
+      maxlength="4" placeholder="Set a 4-digit PIN" autocomplete="off"
+      onkeydown="if(event.key==='Enter') doLogin()">
+
+    <div id="login-err" style="color:#FF6B6B;font-size:12px;margin-bottom:12px;display:none;text-align:center;"></div>
+
+    <button class="dive-btn" onclick="doLogin()">🤿 &nbsp;Dive In — Start Timer</button>
+    <p class="login-note">Your data stays only in this browser. PIN protects your progress from others.</p>
+    <div id="returning-note" class="returning-note" style="display:none">
+      Welcome back, <strong id="returning-name"></strong> — your session timer starts now.
+    </div>
+  </div>
+</div>
+
+<!-- POPUP OVERLAY -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-card" id="popup-card">
+    <div class="popup-shimmer" id="popup-shimmer"></div>
+    <span class="popup-emoji" id="popup-emoji">🌊</span>
+    <div class="popup-title" id="popup-title">Session Complete!</div>
+    <p class="popup-quote" id="popup-quote"></p>
+    <button class="popup-close" id="popup-close" onclick="closePopup()">Continue</button>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app" style="display:none">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-avatar" id="top-avatar">R</div>
+      <div>
+        <div class="top-name" id="top-name">Rohan</div>
+        <div class="top-status">
+          <div class="pulse-dot" id="top-dot"></div>
+          <span id="top-status-text">Session live</span>
+        </div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="confirmLogout()">⏹ Stop &amp; Logout</button>
+  </div>
+
+  <div class="page">
+    <div class="header">
+      <div class="header-eyebrow">Deep Focus — Mission October</div>
+      <h1 class="header-title">Surface only when<br><span>you've earned it.</span></h1>
+      <p class="header-sub">3 goals. 1 deadline. October 31. No excuses, no shortcuts.</p>
+    </div>
+
+    <!-- TIMER -->
+    <div class="glass">
+      <div class="sec-label">Live Session Timer</div>
+      <div class="timer-wrap">
+        <div class="live-badge">
+          <div class="pulse-dot" id="timer-live-dot"></div>
+          <span id="live-badge-text">Recording</span>
+        </div>
+        <div class="timer-ring-container" onclick="noop()">
+          <svg class="timer-svg" viewBox="0 0 180 180">
+            <circle class="timer-track" cx="90" cy="90" r="80"/>
+            <circle class="timer-glow" id="timer-glow-el" cx="90" cy="90" r="80"/>
+            <circle class="timer-prog" id="timer-prog-el" cx="90" cy="90" r="80"/>
+          </svg>
+          <div class="timer-inner">
+            <div class="timer-display" id="timer-display">00:00:00</div>
+            <div class="timer-state" id="timer-state">In session…</div>
+          </div>
+        </div>
+
+        <div class="session-target">
+          <span class="time-label">Auto-stop at:</span>
+          <select class="time-select" id="end-time">
+            <option value="">No auto-stop</option>
+          </select>
+          <button class="btn btn-ghost" onclick="clearEndTime()" style="padding:8px 14px;font-size:12px">Clear</button>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-stop-session" onclick="confirmLogout()">⏹ Stop Session &amp; Logout</button>
+          <button class="btn btn-ghost" onclick="markMissed()">Mark as Missed</button>
+          <button class="btn btn-gold" onclick="logTodayManual()">✓ Mark Done (no timer)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="glass">
+      <div class="sec-label">Progress Overview</div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-val" id="stat-streak">0</div>
+          <div class="stat-unit">Day Streak</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="stat-hours">0.0</div>
+          <div class="stat-unit">Hours Logged</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val coral" id="stat-missed">0</div>
+          <div class="stat-unit">Days Missed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASES -->
+    <div class="glass">
+      <div class="sec-label">3 Missions</div>
+      <div class="phase-card" id="phase-card-1">
+        <div class="phase-head">
+          <div class="phase-num" style="background:rgba(255,100,100,0.2);color:#FF6B6B">01</div>
+          <div class="phase-info">
+            <div class="phase-name">Data Science with GenAI</div>
+            <div class="phase-dates">June 30 — Sept 5 · 101 hours target</div>
+          </div>
+          <div class="phase-hrs" id="phase1-hrs">0h</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="phase1-bar" style="width:0%;background:linear-gradient(90deg,#FF6B6B,#FF9F7F)"></div></div>
+      </div>
+      <div class="phase-card" id="phase-card-2">
+        <div class="phase-head">
+          <div class="phase-num" style="background:rgba(255,215,0,0.2);color:#FFD700">02</div>
+          <div class="phase-info">
+            <div class="phase-name">Agentic AI</div>
+            <div class="phase-dates">Sept 6 — Sept 27 · 32 hours target</div>
+          </div>
+          <div class="phase-hrs" id="phase2-hrs">0h</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="phase2-bar" style="width:0%;background:linear-gradient(90deg,#FFD700,#FFA500)"></div></div>
+      </div>
+      <div class="phase-card" id="phase-card-3">
+        <div class="phase-head">
+          <div class="phase-num" style="background:rgba(0,212,170,0.2);color:#00D4AA">03</div>
+          <div class="phase-info">
+            <div class="phase-name">Dropshipping — Full Time</div>
+            <div class="phase-dates">Sept 28 — Oct 31 · Full focus</div>
+          </div>
+          <div class="phase-hrs" id="phase3-hrs">—</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="phase3-bar" style="width:0%;background:linear-gradient(90deg,#00D4AA,#0099BB)"></div></div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="glass">
+      <div class="sec-label">June 30 – October 31 · Daily Map</div>
+      <div class="cal-scroll"><div id="calendar-root"></div></div>
+      <div class="legend">
+        <div class="leg"><span class="leg-dot" style="background:rgba(0,212,170,0.5)"></span>Done</div>
+        <div class="leg"><span class="leg-dot" style="background:rgba(255,107,107,0.4)"></span>Missed</div>
+        <div class="leg"><span class="leg-dot" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)"></span>Upcoming</div>
+      </div>
+    </div>
+
+    <!-- LOG -->
+    <div class="glass">
+      <div class="sec-label">Session Log</div>
+      <div class="log-list" id="log-list">
+        <div class="log-empty">No sessions yet — logging started from this login.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /app -->
+
+<script>
+// ══ CONFIG ════════════════════════════════════════
+const START = new Date(2026,5,30);
+const END   = new Date(2026,9,31);
+const P1END = new Date(2026,8,5);
+const P2END = new Date(2026,8,27);
+
+// ══ QUOTES ════════════════════════════════════════
+const WIN_QUOTES = [
+  {title:"Depth unlocked.",quote:"You went where most people are afraid to go. The ocean doesn't reward the ones who stood on the shore."},
+  {title:"Current earned.",quote:"Every second on that timer is distance between you and the version of you that quit. Keep swimming."},
+  {title:"Surface level is for tourists.",quote:"You dove deep today. The treasure isn't at the top — it never was. See you tomorrow, deeper."},
+  {title:"The reef remembers.",quote:"Consistency builds something invisible — compound depth. You added another layer today."},
+  {title:"Pressure creates diamonds.",quote:"The deepest parts of the ocean are where the rarest creatures live. You're becoming one of them."},
+  {title:"One day deeper.",quote:"October 31 is now one session closer. Nobody can take this session from you. It's yours."},
+  {title:"Signal above the noise.",quote:"While others scrolled, you built. While others complained, you showed up. That gap compounds."},
+];
+const MISS_QUOTES = [
+  {title:"You let yourself down today.",quote:"Not me. Not anyone else. You. The person who said this matters most is the one who skipped. Sit with that."},
+  {title:"October 31 doesn't move.",quote:"You missed a day but the deadline didn't. It's still coming. The calendar doesn't care about your excuses."},
+  {title:"Consistency doesn't take days off.",quote:"You just broke your streak for what exactly? Was it worth it? Be honest with yourself."},
+  {title:"Mediocrity is comfortable.",quote:"Every person who never achieved what they wanted had a reason. What's yours today? Add it to the list."},
+  {title:"The version of you in October is angry.",quote:"Future you needed this session. You failed them today. That's not dramatic — that's just math."},
+  {title:"Nobody is coming to save you.",quote:"No mentor, no motivation, no perfect moment is arriving. It's always going to be this hard. Show up anyway."},
+  {title:"Your goals don't care about your feelings.",quote:"Data Science, Agentic AI, Dropshipping — they're all still waiting. Unmoved. Unimpressed."},
+];
+
+// ══ STATE ═════════════════════════════════════════
+let D = {name:'',pin:'',completedDays:{},missedDays:{},sessions:[],totalSeconds:0};
+let timerInterval = null;
+let sessionStart  = null;
+let running       = false;
+let endTimeTarget = null;
+let loggedIn      = false;
+
+// ══ STORAGE ═══════════════════════════════════════
+function save(){try{localStorage.setItem('deepfocus_v3',JSON.stringify(D));}catch(e){}}
+function load(){
+  try{
+    const r=localStorage.getItem('deepfocus_v3');
+    if(r){const p=JSON.parse(r);D={...D,...p};}
+  }catch(e){}
+}
+
+// ══ DATE UTILS ════════════════════════════════════
+function dk(d){return d.toISOString().split('T')[0];}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function phaseOf(d){if(d<=P1END)return 1;if(d<=P2END)return 2;return 3;}
+
+// ══ END TIME SELECT ═══════════════════════════════
+function populateEndTimes(){
+  const sel=document.getElementById('end-time');
+  sel.innerHTML='<option value="">No auto-stop</option>';
+  for(let h=0;h<24;h++){
+    for(let m=0;m<60;m+=15){
+      const v=`${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
+      const p=h>=12?'PM':'AM';const h12=h%12===0?12:h%12;
+      const lbl=`${h12}:${m.toString().padStart(2,'0')} ${p}`;
+      const o=document.createElement('option');o.value=v;o.textContent=lbl;
+      sel.appendChild(o);
+    }
+  }
+}
+function clearEndTime(){document.getElementById('end-time').value='';endTimeTarget=null;}
+function noop(){}
+
+// ══ LOGIN ══════════════════════════════════════════
+function doLogin(){
+  const name = document.getElementById('login-name').value.trim();
+  const pin  = document.getElementById('login-pin').value.trim();
+  const err  = document.getElementById('login-err');
+
+  if(!name){err.textContent='Enter your name.';err.style.display='block';return;}
+  if(!/^\d{4}$/.test(pin)){err.textContent='PIN must be exactly 4 digits.';err.style.display='block';return;}
+  err.style.display='none';
+
+  load(); // load saved data
+
+  // Check if user exists
+  if(D.name && D.name.toLowerCase()===name.toLowerCase()){
+    // returning user — verify PIN
+    if(D.pin && D.pin !== pin){
+      err.textContent='Wrong PIN. Try again.';err.style.display='block';return;
+    }
+    // show returning note
+    document.getElementById('returning-name').textContent = D.name;
+    document.getElementById('returning-note').style.display='block';
+  } else {
+    // new user
+    D = {name, pin, completedDays:{}, missedDays:{}, sessions:[], totalSeconds:0};
+    save();
+  }
+
+  loggedIn = true;
+  showApp(D.name);
+  // AUTO-START TIMER on login
+  startTimer();
+  rippleAt(document.querySelector('.timer-ring-container'));
+}
+
+function showApp(name){
+  document.getElementById('login-overlay').classList.add('hidden');
+  document.getElementById('app').style.display='block';
+  document.getElementById('top-avatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('top-name').textContent   = name;
+  populateEndTimes();
+  renderAll();
+}
+
+// ══ LOGOUT ════════════════════════════════════════
+function confirmLogout(){
+  if(running){
+    // Save session time before logout
+    const secs = Math.floor((Date.now()-sessionStart)/1000);
+    if(secs >= 60){
+      const key = dk(today());
+      D.totalSeconds += secs;
+      D.completedDays[key] = (D.completedDays[key]||0) + secs;
+      delete D.missedDays[key];
+      D.sessions.unshift({date:key,secs,type:'timer'});
+      if(D.sessions.length>60) D.sessions.pop();
+      save();
+      showPopup('win');
+      burst(document.querySelector('.timer-ring-container'));
+    }
+    clearInterval(timerInterval);
+    running=false;
+  }
+  // reset UI
+  setTimeout(()=>{
+    renderAll();
+    loggedIn=false;
+    // Reset login form
+    document.getElementById('login-name').value='';
+    document.getElementById('login-pin').value='';
+    document.getElementById('returning-note').style.display='none';
+    document.getElementById('login-err').style.display='none';
+    document.getElementById('app').style.display='none';
+    document.getElementById('login-overlay').classList.remove('hidden');
+    document.getElementById('timer-display').textContent='00:00:00';
+    document.getElementById('timer-prog-el').style.strokeDashoffset='502';
+    document.getElementById('timer-glow-el').style.strokeDashoffset='502';
+  }, running ? 200 : 0);
+}
+
+// ══ TIMER ═════════════════════════════════════════
+function startTimer(){
+  if(running) return;
+  const endVal = document.getElementById('end-time').value;
+  if(endVal){
+    const [eh,em]=endVal.split(':').map(Number);
+    endTimeTarget=new Date();endTimeTarget.setHours(eh,em,0,0);
+    if(endTimeTarget<=new Date()) endTimeTarget.setDate(endTimeTarget.getDate()+1);
+  } else { endTimeTarget=null; }
+  running=true;
+  sessionStart=Date.now();
+  document.getElementById('timer-state').textContent='In session…';
+  document.getElementById('top-dot').classList.remove('off');
+  document.getElementById('top-status-text').textContent='Session live';
+  document.getElementById('live-badge-text').textContent='Recording';
+  timerInterval=setInterval(tickTimer,1000);
+}
+
+function tickTimer(){
+  if(!running) return;
+  const secs=Math.floor((Date.now()-sessionStart)/1000);
+  const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+  document.getElementById('timer-display').textContent=
+    `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+  const pct=Math.min(1,secs/5400);
+  const offset=502-(pct*502);
+  document.getElementById('timer-prog-el').style.strokeDashoffset=offset;
+  document.getElementById('timer-glow-el').style.strokeDashoffset=offset;
+  // Auto-stop at end time
+  if(endTimeTarget && new Date()>=endTimeTarget){ confirmLogout(); }
+  // Update stats + phases every second so hours reflect live session
+  renderStats();
+  if(secs%10===0) renderPhases();
+}
+
+// ══ MANUAL ACTIONS ════════════════════════════════
+function logTodayManual(){
+  const key=dk(today());
+  if(D.completedDays[key]){alert('Already marked done today!');return;}
+  D.completedDays[key]=(D.completedDays[key]||0)+5400;
+  D.totalSeconds+=5400;
+  delete D.missedDays[key];
+  D.sessions.unshift({date:key,secs:5400,type:'manual'});
+  save();renderAll();showPopup('win');
+  burst(document.querySelector('.timer-ring-container'));
+}
+function markMissed(){
+  const key=dk(today());
+  if(D.completedDays[key]){alert("You already completed today's session!");return;}
+  D.missedDays[key]=true;delete D.completedDays[key];
+  D.sessions.unshift({date:key,secs:0,type:'missed'});
+  save();renderAll();showPopup('miss');
+}
+
+// ══ POPUP ══════════════════════════════════════════
+function showPopup(type){
+  const card=document.getElementById('popup-card');
+  const overlay=document.getElementById('popup');
+  const shimmer=document.getElementById('popup-shimmer');
+  const isWin=type==='win';
+  const q=(isWin?WIN_QUOTES:MISS_QUOTES)[Math.floor(Math.random()*(isWin?WIN_QUOTES.length:MISS_QUOTES.length))];
+  document.getElementById('popup-emoji').textContent=isWin?'🌊':'💧';
+  document.getElementById('popup-title').textContent=q.title;
+  document.getElementById('popup-quote').textContent=q.quote;
+  document.getElementById('popup-close').textContent=isWin?'Keep going →':'Face it and improve ↗';
+  card.className=`popup-card ${type}`;
+  shimmer.style.animation='none';void shimmer.offsetWidth;shimmer.style.animation='shimmerSlide 2s ease-out forwards';
+  overlay.classList.add('show');document.body.style.overflow='hidden';
+}
+function closePopup(){document.getElementById('popup').classList.remove('show');document.body.style.overflow='';}
+
+// ══ EFFECTS ═══════════════════════════════════════
+function rippleAt(el){
+  if(!el)return;
+  const rect=el.getBoundingClientRect();
+  const r=document.createElement('div');r.className='ripple';
+  r.style.left=(rect.left+rect.width/2)+'px';r.style.top=(rect.top+rect.height/2)+'px';
+  document.body.appendChild(r);setTimeout(()=>r.remove(),700);
+}
+function burst(el){
+  if(!el)return;
+  const rect=el.getBoundingClientRect?el.getBoundingClientRect():{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0};
+  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  const cols=['#00D4AA','#00FFD0','#0099BB','#FFD700','#F0F8FF'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='particle';
+    const angle=(i/18)*Math.PI*2,dist=80+Math.random()*80;
+    const tx=`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`;
+    const size=4+Math.random()*6;
+    p.style.cssText=`left:${cx}px;top:${cy}px;width:${size}px;height:${size}px;background:${cols[i%cols.length]};--tx:${tx};animation-duration:${0.6+Math.random()*0.4}s;animation-delay:${Math.random()*0.1}s`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
+  }
+}
+
+// ══ RENDER ════════════════════════════════════════
+function renderAll(){renderStats();renderPhases();renderCalendar();renderLog();}
+
+function renderStats(){
+  let streak=0,d=new Date(today());
+  while(true){const k=dk(d);if(D.completedDays[k]){streak++;d.setDate(d.getDate()-1);}else break;}
+  document.getElementById('stat-streak').textContent=streak;
+  const liveSecs=running&&sessionStart?Math.floor((Date.now()-sessionStart)/1000):0;
+  document.getElementById('stat-hours').textContent=((D.totalSeconds+liveSecs)/3600).toFixed(1);
+  document.getElementById('stat-missed').textContent=Object.keys(D.missedDays).length;
+}
+
+function renderPhases(){
+  let p1s=0,p2s=0,p3days=0;
+  Object.entries(D.completedDays).forEach(([k,s])=>{
+    const d=new Date(k),ph=phaseOf(d);
+    if(ph===1)p1s+=s;else if(ph===2)p2s+=s;else p3days++;
+  });
+  // Add live session seconds to current phase
+  const liveSecs=running&&sessionStart?Math.floor((Date.now()-sessionStart)/1000):0;
+  const curPh=phaseOf(today());
+  if(curPh===1)p1s+=liveSecs;
+  else if(curPh===2)p2s+=liveSecs;
+
+  const p1h=(p1s/3600).toFixed(1),p1pct=Math.min(100,Math.round((p1s/3600)/101*100));
+  const p2h=(p2s/3600).toFixed(1),p2pct=Math.min(100,Math.round((p2s/3600)/32*100));
+  document.getElementById('phase1-hrs').textContent=p1h+'h';
+  document.getElementById('phase1-bar').style.width=p1pct+'%';
+  document.getElementById('phase2-hrs').textContent=p2h+'h';
+  document.getElementById('phase2-bar').style.width=p2pct+'%';
+  if(today()>P2END){
+    document.getElementById('phase3-hrs').textContent=p3days+' days';
+    document.getElementById('phase3-bar').style.width=Math.min(100,Math.round(p3days/34*100))+'%';
+  }
+  [1,2,3].forEach(n=>{
+    const c=document.getElementById(`phase-card-${n}`);
+    c.className='phase-card'+(phaseOf(today())===n?' active-phase':'');
+  });
+}
+
+function renderCalendar(){
+  const root=document.getElementById('calendar-root');root.innerHTML='';
+  const todayKey=dk(today());
+  let d=new Date(START),curMonth=-1,monthGrid=null;
+  while(d<=END){
+    const mo=d.getMonth();
+    if(mo!==curMonth){
+      curMonth=mo;
+      const ml=document.createElement('div');ml.className='cal-month-label';
+      ml.textContent=d.toLocaleDateString('en-US',{month:'long',year:'numeric'});root.appendChild(ml);
+      const heads=document.createElement('div');heads.className='cal-grid';
+      ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(dh=>{
+        const hd=document.createElement('div');hd.className='cal-day-head';hd.textContent=dh;heads.appendChild(hd);
+      });root.appendChild(heads);
+      monthGrid=document.createElement('div');monthGrid.className='cal-grid';root.appendChild(monthGrid);
+      const startPad=d.getDate()===1?d.getDay():0;
+      for(let i=0;i<startPad;i++){const e=document.createElement('div');e.className='cal-day empty';monthGrid.appendChild(e);}
+    }
+    const key=dk(d);const cell=document.createElement('div');cell.className='cal-day';cell.textContent=d.getDate();
+    const cellD=new Date(d);cellD.setHours(0,0,0,0);const todayD=today();
+    if(D.completedDays[key])cell.classList.add('done');
+    else if(D.missedDays[key])cell.classList.add('missed');
+    else if(cellD>todayD)cell.classList.add('future');
+    if(key===todayKey)cell.classList.add('today');
+    monthGrid.appendChild(cell);d.setDate(d.getDate()+1);
+  }
+}
+
+function renderLog(){
+  const list=document.getElementById('log-list');
+  if(!D.sessions||D.sessions.length===0){list.innerHTML='<div class="log-empty">No sessions yet — logging started from this login.</div>';return;}
+  list.innerHTML=D.sessions.slice(0,30).map(s=>{
+    const dateStr=new Date(s.date).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const isMiss=s.type==='missed';
+    const dur=isMiss?'Missed':`${Math.floor(s.secs/3600)}h ${Math.floor((s.secs%3600)/60)}m`+(s.type==='manual'?' (manual)':'');
+    return `<div class="log-item"><span class="log-date">${dateStr}</span><span class="log-dur${isMiss?' miss-dur':''}">${dur}</span></div>`;
+  }).join('');
+}
+
+// ══ INIT ══════════════════════════════════════════
+load();
+// If name already saved, pre-fill name field
+if(D.name){document.getElementById('login-name').value=D.name;}
+// Auto-mark missed at midnight
+setInterval(()=>{
+  const now=new Date();
+  if(now.getHours()===23&&now.getMinutes()===59){
+    const key=dk(today());
+    if(!D.completedDays[key]&&!D.missedDays[key]){D.missedDays[key]=true;save();if(loggedIn)renderAll();}
+  }
+},60000);
+</script>
+</body>
+</html>
